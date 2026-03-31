@@ -1,0 +1,70 @@
+create database school_system;
+
+create table Students(
+id int(11) unique not null,
+name varchar(225),
+age int,
+email varchar(225)
+
+);
+
+
+
+create table Instructors(
+id int(11) unique not null,
+name varchar(225),
+email varchar(225),
+department VARCHAR(100)
+);
+
+
+
+create table Courses(
+id int(11) unique not null,
+name varchar(225),
+session_num  int ,
+description TEXT,
+Instructor_id int(11) 
+
+);
+
+
+create table Enrollments(
+ student_id int(11),
+ course_id int(11),
+ Enrollment_date  timestamp
+
+);
+
+
+insert into Instructors( id , name  , email,department)
+values (1,'mohamed ahmed','ahmed@gmail.com','general'),
+       (2,'alaa ahmed','alaa@gmail.com','english'),
+       (3,'ali weal', 'hamza@gmail.com','computer');
+
+
+
+
+
+insert into Students( id , name , age , email)
+values (1,'ahmed mohamed', 15,'ahmed@gmail.com'),
+       (2,'alaa mohamed', 16,'alaa@gmail.com'),
+       (3,'hamza ali', 15,'hamza@gmail.com'),
+       (4,'rana magdy', 10,'rana@gmail.com'),
+       (5,'sara ahmed', 11,'sara@gmail.com');
+
+
+
+insert into Courses( id , name ,  session_num,Instructor_id)
+values (1,'english',14,2),
+       (2,'math',16,1),
+       (3,'scince', 10,1)
+       (4,'computer',12,3);
+
+
+insert into Enrollments(student_id ,course_id,Enrollment_date)
+values (1 , 1 ,'2026-03-01'),
+       (2,3,'2026-02-01'),
+       (5,2,'2026-01-01'),
+       (4 ,4,'2025-12-01');
+
